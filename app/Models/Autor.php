@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Autor extends Model
 {
+
+    protected $table = 'autores';
+
     protected $fillable =[
         'nome',
     ];

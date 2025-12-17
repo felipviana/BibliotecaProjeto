@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Autor;
+use App\Models\Livro;
 use Illuminate\Http\Request;
 
 class LivroController extends Controller
@@ -11,7 +13,8 @@ class LivroController extends Controller
      */
     public function index()
     {
-        //
+        $livros = Livro::with('autor')->orderBy('id','desc')->get();
+        return view('livros.index', compact('livros'));
     }
 
     /**
@@ -19,7 +22,8 @@ class LivroController extends Controller
      */
     public function create()
     {
-        //
+        $autores = Autor::orderBy('nome')->get();
+        return view('livros.create', compact('autores'));
     }
 
     /**
@@ -27,38 +31,55 @@ class LivroController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+        $dados = $request->validate([
+            'autor_id' => ['required', 'exists:autores,id'],
+            'titulo' => ['required', 'string', 'max:255'],
+            'editora' => ['nullable', 'string', 'max:255'],
+            'data_lancamento' => ['nullable', 'date'],
+            'estoque' => ['required', 'integer', 'min:0'],
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
+        Livro::create($dados);
+
+        return redirect()->route('livros.index')->with('ok', 'Livro cadastrado!');
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Livro $livro)
     {
-        //
+        $autores = Autor::orderBy('nome')->get();
+        return view('livros.edit', compact('livro', 'autores'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Livro $livro)
     {
-        //
+        $dados = $request->validate([
+            'autor_id' => ['required', 'exists:autores,id'],
+            'titulo' => ['required', 'string', 'max:255'],
+            'editora' => ['nullable', 'string', 'max:255'],
+            'data_lancamento' => ['nullable', 'date'],
+            'estoque' => ['required', 'integer', 'min:0'],
+        ]);
+
+        $livro->update($dados);
+
+        return redirect()->route('livros.index')->with('ok', 'Livro atualizado!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Livro $livro)
     {
-        //
+        $livro->delete();
+
+        return redirect()
+            ->route('livros.index')
+            ->with('ok', 'Livro excluído!');
     }
 }

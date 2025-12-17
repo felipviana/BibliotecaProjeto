@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Livro extends Model
 {
+
+    protected $table = 'livros';
+
     protected $fillable =[
         'autor_id',
         'titulo',
@@ -22,7 +25,7 @@ class Livro extends Model
     ];
 
     public function autor(): BelongsTo{
-        return $this->belongsTo(Autor::class);
+        return $this->belongsTo(\App\Models\Autor::class);
     }
 
     public function emprestimos(): HasMany{
