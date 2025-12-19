@@ -12,13 +12,14 @@
     <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/adminlte.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/toastr.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
     <div class="wrapper">
         <nav class="main-header navbar navbar-expand navbar-white navbar-light">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+                    <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fa-solid fa-bars"></i></a>
                 </li>
             </ul>
             <ul class="navbar-nav ml-auto">
@@ -56,17 +57,50 @@
             </ul>
         </nav>
         <aside class="main-sidebar sidebar-dark-primary elevation-4">
-            <a href="{{ url("/") }}" class="brand-link" style="text-align: center">
-                <span class="brand-text font-weight-light">BIBLIOTECA</span>
+            <a href="{{ route('home') }}" class="brand-link" style="text-align: center">
+                <i class="fa-solid fa-house"></i>
+                <span class="brand-text font-weight-light">Home</span>
             </a>
             <div class="sidebar">
                 <nav class="mt-2">
                     <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
                         <li class="nav-item">
-                            <a href="{{ url("clientes") }}" class="nav-link">
-                                <i class="nav-icon fas fa-user"></i>
+                            <a href="{{ route('livros.index') }}" class="nav-link">
+                                <i class="fa-solid fa-book"></i>
                                 <p>
-                                    Clientes
+                                    Livros
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('autores.index') }}" class="nav-link">
+                                <i class="fa-solid fa-feather"></i>
+                                <p>
+                                    Autores
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('emprestimos.index') }}" class="nav-link">
+                                <i class="fa-solid fa-clock"></i>
+                                <p>
+                                    Emprestimos
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('funcionarios.index') }}" class="nav-link">
+                                <i class="fa-solid fa-user"></i>
+                                <p>
+                                    Funcionarios
+                                </p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('relatorios.movimentacao') }}" class="nav-link">
+                                <i class="fa-solid fa-chart-column"></i>
+                                <p>
+                                    Relatorio Movimentação
                                 </p>
                             </a>
                         </li>
@@ -89,6 +123,6 @@
         var urlBase = $("meta[name='url-base']").attr("content");
     </script>
     @stack("js")
-    {!! Toastr::message() !!}
+    {{-- {!! Toastr::message() !!} --}}
 </body>
 </html>
