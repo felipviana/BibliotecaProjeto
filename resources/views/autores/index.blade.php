@@ -1,43 +1,49 @@
-<!doctype html>
-<html>
-<head><meta charset="utf-8"><title>Autores</title></head>
-<body>
-  <h1>Autores</h1>
+@extends('layouts.auth')
+
+@section('content')
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 m-0">Autores</h1>
+    <a href="{{ route('autores.create') }}" class="btn btn-primary">Novo autor</a>
+  </div>
 
   @if(session('ok'))
-    <p>{{ session('ok') }}</p>
+    <div class="alert alert-success">{{ session('ok') }}</div>
   @endif
 
-  <a href="{{ route('autores.create') }}">Novo autor</a>
+  <div class="card">
+    <div class="card-body p-0">
+      <table class="table table-striped mb-0">
+        <thead>
+          <tr>
+            <th style="width:90px;">ID</th>
+            <th>Nome</th>
+            <th style="width:180px;">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @forelse($autores as $a)
+            <tr>
+              <td>{{ $a->id }}</td>
+              <td>{{ $a->nome }}</td>
+              <td>
+                <a href="{{ route('autores.edit', $a) }}" class="btn btn-sm btn-warning">Editar</a>
 
-  <table border="1" cellpadding="6">
-    <thead>
-      <tr>
-        <th>ID</th><th>Nome</th><th>Ações</th>
-      </tr>
-    </thead>
-    <tbody>
-      @foreach($autores as $a)
-        <tr>
-          <td>{{ $a->id }}</td>
-          <td>{{ $a->nome }}</td>
-          <td>
-            <a href="{{ route('autores.edit', $a) }}">Editar</a>
-
-            <form action="{{ route('autores.destroy', $a) }}" method="POST" style="display:inline;">
-              @csrf
-              @method('DELETE')
-              <button type="submit" onclick="return confirm('Excluir autor?')">Excluir</button>
-            </form>
-          </td>
-        </tr>
-      @endforeach
-    </tbody>
-  </table>
-
-  <form method="POST" action="{{ route('logout') }}" style="margin-top:16px;">
-    @csrf
-    <button type="submit">Sair</button>
-  </form>
-</body>
-</html>
+                <form action="{{ route('autores.destroy', $a) }}" method="POST" class="d-inline">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Excluir autor?')">
+                    Excluir
+                  </button>
+                </form>
+              </td>
+            </tr>
+          @empty
+            <tr><td colspan="3" class="text-center p-4">Nenhum autor cadastrado.</td></tr>
+          @endforelse
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+@endsection

@@ -1,21 +1,32 @@
-<!doctype html>
-<html>
-<head><meta charset="utf-8"><title>Editar Autor</title></head>
-<body>
-  <h1>Editar Autor</h1>
+@extends('layouts.auth')
+
+@section('content')
+<div class="container-fluid">
+  <h1 class="h4 mb-3">Editar Autor</h1>
 
   @if($errors->any())
-    <ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        @foreach($errors->all() as $e) <li>{{ $e }}</li> @endforeach
+      </ul>
+    </div>
   @endif
 
-  <form method="POST" action="{{ route('autores.update', $autor) }}">
-    @csrf
-    @method('PUT')
-    <label>Nome</label>
-    <input name="nome" value="{{ old('nome', $autor->nome) }}">
-    <button type="submit">Atualizar</button>
-  </form>
+  <div class="card">
+    <div class="card-body">
+      <form method="POST" action="{{ route('autores.update', $autor) }}">
+        @csrf
+        @method('PUT')
 
-  <a href="{{ route('autores.index') }}">Voltar</a>
-</body>
-</html>
+        <div class="mb-3">
+          <label class="form-label">Nome</label>
+          <input name="nome" class="form-control" value="{{ old('nome', $autor->nome) }}" required>
+        </div>
+
+        <button class="btn btn-primary">Atualizar</button>
+        <a href="{{ route('autores.index') }}" class="btn btn-secondary">Voltar</a>
+      </form>
+    </div>
+  </div>
+</div>
+@endsection

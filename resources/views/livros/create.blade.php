@@ -1,35 +1,56 @@
-<!doctype html>
-<html>
-<head><meta charset="utf-8"><title>Novo Livro</title></head>
-<body>
-  <h1>Novo Livro</h1>
+@extends('layouts.auth')
+
+@section('content')
+<div class="container-fluid">
+  <h1 class="h4 mb-3">Novo Livro</h1>
 
   @if($errors->any())
-    <ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+    <div class="alert alert-danger">
+      <ul class="mb-0">
+        @foreach($errors->all() as $e) <li>{{ $e }}</li> @endforeach
+      </ul>
+    </div>
   @endif
 
-  <form method="POST" action="{{ route('livros.store') }}">
-    @csrf
+  <div class="card">
+    <div class="card-body">
+      <form method="POST" action="{{ route('livros.store') }}">
+        @csrf
 
-    <div>
-      <label>Autor</label>
-      <select name="autor_id" required>
-        <option value="">Selecione...</option>
-        @foreach($autores as $a)
-          <option value="{{ $a->id }}" @selected(old('autor_id') == $a->id)>
-            {{ $a->nome }}
-          </option>
-        @endforeach
-      </select>
+        <div class="mb-3">
+          <label class="form-label">Autor</label>
+          <select name="autor_id" class="form-control" required>
+            <option value="">Selecione...</option>
+            @foreach($autores as $a)
+              <option value="{{ $a->id }}" @selected(old('autor_id') == $a->id)>{{ $a->nome }}</option>
+            @endforeach
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Título</label>
+          <input name="titulo" class="form-control" value="{{ old('titulo') }}" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Editora</label>
+          <input name="editora" class="form-control" value="{{ old('editora') }}">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Data de lançamento</label>
+          <input type="date" name="data_lancamento" class="form-control" value="{{ old('data_lancamento') }}">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Estoque</label>
+          <input type="number" name="estoque" class="form-control" value="{{ old('estoque', 0) }}" min="0" required>
+        </div>
+
+        <button class="btn btn-primary">Salvar</button>
+        <a href="{{ route('livros.index') }}" class="btn btn-secondary">Voltar</a>
+      </form>
     </div>
-
-    <div><label>Título</label><input name="titulo" value="{{ old('titulo') }}"></div>
-    <div><label>Editora</label><input name="editora" value="{{ old('editora') }}"></div>
-    <div><label>Data lançamento</label><input type="date" name="data_lancamento" value="{{ old('data_lancamento') }}"></div>
-    <div><label>Estoque</label><input type="number" name="estoque" value="{{ old('estoque', 0) }}"></div>
-
-    <button type="submit">Salvar</button>
-    <a href="{{ route('livros.index') }}">Voltar</a>
-  </form>
-</body>
-</html>
+  </div>
+</div>
+@endsection
