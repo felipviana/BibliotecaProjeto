@@ -7,6 +7,10 @@
     <a href="{{ route('autores.create') }}" class="btn btn-primary">Novo autor</a>
   </div>
 
+   @if(session('erro'))
+  <div class="alert alert-danger">{{ session('erro') }}</div>
+  @endif
+
   @if(session('ok'))
     <div class="alert alert-success">{{ session('ok') }}</div>
   @endif

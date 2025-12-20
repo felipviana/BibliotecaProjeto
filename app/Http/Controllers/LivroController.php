@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Autor;
 use App\Models\Livro;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 
 class LivroController extends Controller
@@ -75,11 +76,22 @@ class LivroController extends Controller
      * Remove the specified resource from storage.
      */
     public function destroy(Livro $livro)
-    {
+{
+    try {
         $livro->delete();
 
         return redirect()
             ->route('livros.index')
             ->with('ok', 'Livro excluído!');
+    } catch (QueryException $e) {
+
+        if ($e->getCode() === '23000') {
+            return redirect()
+                ->route('livros.index')
+                ->with('erro', 'Não é possível excluir este livro porque ele possui movimentações (empréstimos/devoluções) registradas.');
+        }
+
+        throw $e;
+    }
     }
 }

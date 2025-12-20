@@ -25,32 +25,48 @@
             <ul class="navbar-nav ml-auto">
                 <li class="nav-item dropdown user-menu">
                     <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-                        <img src="" class="user-image img-circle elevation-2" alt="Teste ALT" title="Teste TITLE">
+                        <img src="{{ auth()->user()->foto_url }}"
+                            class="user-image img-circle elevation-2"
+                            alt="Foto de perfil">
                         <span class="d-none d-md-inline">
                             {{ auth()->user()->name }}
                         </span>
                     </a>
+
                     <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
                         <li class="user-header bg-primary">
-                            <img src="../../dist/img/user2-160x160.jpg" class="img-circle elevation-2" alt="User Image">
+                            <img src="{{ auth()->user()->foto_url }}"
+                                class="img-circle elevation-2"
+                                style="width:90px;height:90px;object-fit:cover;"
+                                alt="Foto de perfil">
 
-                            <p>
-                                {{ auth()->user()->name }} - {{ auth()->user()->email }}
+                            <p class="mb-0">
+                                {{ auth()->user()->name }}
+                                <small>{{ auth()->user()->email }}</small>
                             </p>
                         </li>
+
+                        <li class="user-body">
+                            <div class="row">
+                                <div class="col-12 text-center">
+                                    <a href="{{ route('perfil.edit') }}">Meu perfil</a>
+                                </div>
+                            </div>
+                        </li>
+
                         <li class="user-footer">
+                            <a href="{{ route('perfil.edit') }}" class="btn btn-default btn-flat">
+                                Configurações
+                            </a>
+
                             <a class="btn btn-default btn-flat float-right" href="{{ route('logout') }}"
-                               onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();"
-                            >
+                            onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                 Sair
                             </a>
 
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                 @csrf
                             </form>
-
-
                         </li>
                     </ul>
                 </li>

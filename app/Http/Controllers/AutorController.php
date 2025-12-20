@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Autor;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class AutorController extends Controller
 {
@@ -41,21 +43,21 @@ class AutorController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Autor $autores)
+    public function edit(Autor $autor)
     {
-        return view('autores.edit', ['autor' => $autores]);
+        return view('autores.edit', compact('autor'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Autor $autores)
+    public function update(Request $request, Autor $autor)
     {
         $dados = $request->validate([
             'nome' => ['required','string','max:255'],
         ]);
 
-        $autores->update($dados);
+        $autor->update($dados);
 
         return redirect()->route('autores.index')->with('ok', 'Autor atualizado!');
     }
@@ -63,9 +65,22 @@ class AutorController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Autor $autores)
+    public function destroy(Autor $autor)
     {
-        $autores->delete();
-        return redirect()->route('autores.index')->with('ok', 'Autor excluído!');
+        try {
+            $autor->delete();
+
+            return redirect()
+                ->route('autores.index')
+                ->with('ok', 'Autor excluído!');
+        } catch (QueryException $e) {
+            if ($e->getCode() === '23000') {
+                return redirect()
+                    ->route('autores.index')
+                    ->with('erro', 'Não é possível excluir este autor porque existem livros vinculados a ele.');
+            }
+
+            throw $e;
+        }
     }
 }

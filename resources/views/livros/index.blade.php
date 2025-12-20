@@ -11,6 +11,10 @@
     <div class="alert alert-success">{{ session('ok') }}</div>
   @endif
 
+  @if(session('erro'))
+    <div class="alert alert-danger">{{ session('erro') }}</div>
+  @endif
+
   <div class="card">
     <div class="card-body p-0">
       <table class="table table-striped mb-0">
